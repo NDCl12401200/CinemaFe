@@ -1,0 +1,48 @@
+<div class="container">
+  <div class="row">
+    <!-- Villes -->
+    <div class="col-md-4">
+      <ul *ngIf="villes" class="list-group">
+        <li
+          [ngClass]="{ active: selectedVille === ville }"
+          *ngFor="let ville of villes"
+          class="list-group-item clickable"
+          (click)="onGetCinemas(ville)"
+        >
+          {{ ville.nom }}
+        </li>
+      </ul>
+    </div>
+
+    <!-- Cinémas / Salles / Projections -->
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header">Liste des cinémas</div>
+        <div class="card-body">
+          <ul *ngIf="selectedVille?.cinemaDtoList?.length; else pickCity" class="nav nav-pills">
+            <li *ngFor="let cinema of selectedVille?.cinemaDtoList" class="list-group-item clickable">
+              <a class="nav-link" (click)="onGetSalles(cinema)"> {{ cinema.name }} </a>
+            </li>
+          </ul>
+          <ng-template #pickCity> Sélectionnez une ville pour voir ses cinémas. </ng-template>
+
+          <div class="row mt-3">
+            <div *ngFor="let salle of salles" class="col-md-6 mb-3">
+              <div class="card">
+                <div class="card-body">
+                  <h5 class="card-header">{{ salle.name }}</h5>
+                  <p class="card-text">Nombre de places: {{ salle.nombrePlaces }}</p>
+                    <!-- <img
+                      [src]="imageUrl"
+                    /> -->
+                    <p>{{ salle.imageId }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div> <!-- /card-body -->
+      </div>   <!-- /card -->
+    </div>     <!-- /col-md-8 -->
+  </div>       <!-- /row -->
+</div>         <!-- /container -->
